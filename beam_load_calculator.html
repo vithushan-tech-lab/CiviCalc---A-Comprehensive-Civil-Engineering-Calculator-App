@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Beam Load Calculator - CiviCalc</title>
+  <style>
+    body {
+      font-family: Arial;
+      max-width: 500px;
+      margin: auto;
+      padding: 20px;
+    }
+    h2 {
+      color: #0077aa;
+    }
+    input, button {
+      padding: 10px;
+      margin: 8px 0;
+      width: 100%;
+    }
+    .result {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h2>Beam Load Calculator</h2>
+
+  <label for="length">Beam Span Length (meters):</label>
+  <input type="number" id="length" placeholder="e.g., 5">
+
+  <label for="load">Uniform Load per meter (kN/m):</label>
+  <input type="number" id="load" placeholder="e.g., 10">
+
+  <button onclick="calculateLoad()">Calculate Total Load</button>
+
+  <div class="result" id="result"></div>
+
+  <script>
+    function calculateLoad() {
+      let length = parseFloat(document.getElementById("length").value);
+      let load = parseFloat(document.getElementById("load").value);
+
+      if (isNaN(length) || isNaN(load)) {
+        document.getElementById("result").innerText = "Please enter valid numbers.";
+        return;
+      }
+
+      let totalLoad = length * load;
+      document.getElementById("result").innerText = "Total Load on Beam: " + totalLoad + " kN";
+    }
+  </script>
+</body>
+</html>

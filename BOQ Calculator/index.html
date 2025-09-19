@@ -1,0 +1,35 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html>
+<head>
+  <title>BOQ Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>BOQ Calculator</h1>
+  <form action="save.php" method="POST">
+    <label>Item Name:</label>
+    <input type="text" name="item" required><br>
+    <label>Quantity:</label>
+    <input type="number" name="quantity" step="0.01" required><br>
+    <label>Rate (per unit):</label>
+    <input type="number" name="unit_price" step="0.01" required><br>
+    <input type="submit" value="Calculate & Save">
+    <button type="button" onclick="showBOQ()">Show BOQ</button>
+    <div id="boq_table"></div>
+  </form>
+  <script>
+    function showBOQ() {
+      var xhttp = new XMLHttpRequest();
+      xhttp.onreadystatechange = function() {
+        if (this.readyState == 4 && this.status == 200) {
+          document.getElementById("boq_table").innerHTML = this.responseText;
+        }
+      };
+      xhttp.open("GET", "get_boq.php", true);
+      xhttp.send();
+    }
+  </script>
+</body>
+</html>
+
